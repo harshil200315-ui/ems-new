@@ -50,6 +50,17 @@ export async function getEmployees(teamId) {
   return data;
 }
 
+export async function updateEmployee(id, emp) {
+  const { data, error } = await supabase
+    .from("employee")
+    .update(emp)
+    .eq("employee_id", id)
+    .select()
+    .single();
+  if (error) throw new Error(error.message);
+  return data;
+}
+
 export async function getEmployee(id) {
   const { data, error } = await supabase.from("employee").select("*").eq("employee_id", id).single();
   if (error) throw new Error(error.message);

@@ -70,6 +70,9 @@ export default function EmployeeDetailPage() {
                 {employee.status}
               </span>
             </div>
+            <Link href={`/employees/${id}/edit`} style={{ color: "#A0522D", fontSize: "14px", textDecoration: "none" }}>
+  Edit details →
+</Link>
 
             <div className="detail-card">
               <p><strong>Email:</strong> {employee.email}</p>
